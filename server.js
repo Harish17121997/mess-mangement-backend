@@ -880,7 +880,7 @@ const upload = multer({
   limits: { fileSize: 3 * 1024 * 1024 } // 5MB
 });
 
-app.post("/upload-meals-images", verifyToken, upload.array("images", 3), async (req, res) => {
+app.post("/upload-meals-images", verifyToken, upload.array("images", 4), async (req, res) => {
   try {
     if (!req.files || req.files.length === 0) {
       return res.status(400).json({ message: "Images required" });
@@ -905,7 +905,7 @@ app.post("/upload-meals-images", verifyToken, upload.array("images", 3), async (
     const existingImagesCount = blobs.length;
     const newImagesCount = req.files.length;
 
-    if (existingImagesCount + newImagesCount > 3) {
+    if (existingImagesCount + newImagesCount > 4) {
       return res.status(400).json({
         message: `Upload limit exceeded. You already have ${existingImagesCount} image(s). Max allowed is 3.`,
       });
